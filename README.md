@@ -1,5 +1,7 @@
 # Jarvis
 
+[![CI](https://github.com/auzzybuilds/Agent/actions/workflows/ci.yml/badge.svg)](https://github.com/auzzybuilds/Agent/actions/workflows/ci.yml)
+
 A personal AI business co-pilot: a Jarvis-style iPhone app that talks to a multi-agent
 orchestrator backend. Ask it for anything and it delegates to the right specialist
 agent (Marketing Manager, Social Media Manager, Financial Manager, COO, ...), spins up
@@ -74,7 +76,7 @@ npm run dev             # http://localhost:4000
 Without `OPENAI_API_KEY` set, the backend runs in **mock mode**: routing falls back to
 keyword matching and agents return clearly-labeled canned responses. This means the
 whole app (API + mobile client) is runnable and demo-able with zero credentials.
-Set `OPENAI_API_KEY` in `.env` (or as a Cursor Cloud Agent secret, see below) to enable
+Set `OPENAI_API_KEY` in `backend/.env` to enable
 real LLM-based reasoning and routing.
 
 Useful scripts:
@@ -152,10 +154,9 @@ should keep this human-in-the-loop gate in front of every side-effecting action.
 
 ## Configuring secrets
 
-Don't commit real API keys. Locally, use `backend/.env` (gitignored). When running
-this project via a Cursor Cloud Agent, add secrets in **Cursor Dashboard → Cloud
-Agents → Secrets** (e.g. `OPENAI_API_KEY`) — they're injected as environment
-variables into the agent's VM automatically.
+Don't commit real API keys. Locally, use `backend/.env` (gitignored). In CI or
+deployments, set secrets such as `OPENAI_API_KEY` as environment variables through
+your hosting or CI secret store.
 
 ## Roadmap
 
@@ -175,7 +176,19 @@ next phases:
    financial risk; treat as its own workstream with explicit paper-trading mode,
    audit logging, and mandatory human approval before any live order.
 
+## Tests and CI
+
+```bash
+cd backend
+npm ci
+npm run lint    # tsc --noEmit
+npm test        # tsx --test
+npm run build
+```
+
+The backend runs in mock mode without any API key. CI runs type-check, tests and the
+TypeScript build on every push and pull request.
+
 ## License
 
-Add a license of your choice (e.g. MIT) before making this repository public with
-real business logic in it.
+MIT © 2026 Auzzy. See [LICENSE](LICENSE).
