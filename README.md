@@ -1,6 +1,6 @@
 # Jarvis
 
-[![CI](https://github.com/auzzybuilds/Agent/actions/workflows/ci.yml/badge.svg)](https://github.com/auzzybuilds/Agent/actions/workflows/ci.yml)
+[![CI](https://github.com/verkstaddev/Agent/actions/workflows/ci.yml/badge.svg)](https://github.com/verkstaddev/Agent/actions/workflows/ci.yml)
 
 A personal AI business co-pilot: a Jarvis-style iPhone app that talks to a multi-agent
 orchestrator backend. Ask it for anything and it delegates to the right specialist
